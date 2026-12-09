@@ -12,10 +12,10 @@ using namespace ace_time;
 extern bool ntpInitialized;
 
 static const int CACHE_SIZE = 1;
-static BasicZoneProcessorCache<CACHE_SIZE> zoneProcessorCache;
-static BasicZoneManager zoneManager(
-    zonedb::kZoneAndLinkRegistrySize,
-    zonedb::kZoneAndLinkRegistry,
+static ExtendedZoneProcessorCache<CACHE_SIZE> zoneProcessorCache;
+static ExtendedZoneManager zoneManager(
+    zonedbx::kZoneAndLinkRegistrySize,
+    zonedbx::kZoneAndLinkRegistry,
     zoneProcessorCache);
 
 bool getLocalTimeWrapper(struct tm* info, uint32_t ms) {
