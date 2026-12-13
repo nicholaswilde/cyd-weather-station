@@ -106,11 +106,11 @@ jobs:
           task test || true
           pio run --environment ${{ matrix.env }}
 
-      # 6. Generate and clean the lcov.info report (with compatible LCOV 1.x flags)
+      # 6. Generate and clean the lcov.info report
       - name: Generate Coverage Report
         run: |
-          lcov --capture --base-directory . --directory .pio/build/native/ --output-file lcov_raw.info
-          lcov --remove lcov_raw.info '*/.pio/*' '*/tests/*' '*/tests/mocks/*' '/usr/*' --ignore-errors unused -o lcov.info
+          lcov --config-file .lcovrc --capture --base-directory . --directory .pio/build/native/ --output-file lcov_raw.info
+          lcov --config-file .lcovrc --remove lcov_raw.info '*/.pio/*' '*/tests/*' '*/tests/mocks/*' '/usr/*' -o lcov.info
       # 7. Upload coverage report directly to Coveralls.io
       - name: Coveralls GitHub Action
         uses: coverallsapp/github-action@v2
